@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http:www.thymeleaf.org">
+
+<head>
+    <title>MakersBnB</title>
+</head>
+
+<body>
+<h1>Add a new staff member</h1>
+
+<form th:action="@{/team/new}" th:object="${staff}" method="post">
+    <label th:for="name">Name:</label>
+    <input type="text" th:field="*{name}"/> <br>
+    <label th:for="role">Role:</label>
+    <input type="text" th:field="*{description}"/> <br>
+    <input type="submit" value="Submit"/>
+    <input type="reset" value="Reset" />
+</form>
+
+</body>
+
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http:www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5" >
+
+
+<head>
+    <title>MakersBnB</title>
+</head>
+
+
+<body>
+
+<header>
+    <div th:if="${isLoggedIn}"> <a href="/logout">Logout</a> </div>
+</header>
+
+<div sec:authorize="isAuthenticated()">
+    Hello, you are logged in as <span sec:authentication="principal.attributes['email']"></span>
+</div>
+
+<h1>Welcome to MakersBnB!</h1>
+<h2 th:text="${nBookings} + ' bookings were made last week'"></h2>
+<h3 th:text="${nSpaces} + ' spaces are waiting to be discovered'"></h3>
+<h4>Recent reviews</h4>
+<ul>
+    <li th:each="review : ${reviews}" th:text="${review}"></li>
+</ul>
+
+
+
+</body>
+
+</html>

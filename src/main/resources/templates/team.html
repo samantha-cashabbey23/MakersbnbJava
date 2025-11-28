@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http:www.thymeleaf.org">
+
+<head>
+    <title>MakersBnB</title>
+</head>
+
+<body>
+<h1>Our Team</h1>
+<ul>
+    <li th:each="staff:${listOfStaff}" th:text="${staff.name} + ' - ' + ${staff.role}"> </li>
+
+</ul>
+
+
+</body>
+
+</html>

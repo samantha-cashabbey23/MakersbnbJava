@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http:www.thymeleaf.org">
+
+<head>
+    <title>MakersBnB</title>
+</head>
+
+<body>
+<h1>Our Spaces</h1>
+<ul>
+    <li th:each="space : ${listOfSpaces}" th:text="${space.name}"></li>
+</ul>
+
+
+</body>
+
+</html>
